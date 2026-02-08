@@ -182,6 +182,7 @@
             text-decoration: none;
             display: flex;
             align-items: center;
+            margin-right: 2rem;
         }
 
         .logo-img {
@@ -203,10 +204,33 @@
             font-weight: 600;
             font-size: 1.1rem;
             transition: color 0.3s ease;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
             color: var(--secondary-blue);
+        }
+
+        /* Login Button */
+        .btn-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-blue);
+            color: white;
         }
 
         /* Language Switcher */
@@ -570,7 +594,7 @@
         }
 
         .cert-header img {
-            height: 50px;
+            height: 80px;
             width: auto;
         }
 
@@ -585,9 +609,15 @@
         .cert-badges {
             display: flex;
             gap: 2rem;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: flex-start;
             justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .cert-badges {
+                flex-wrap: wrap;
+            }
         }
 
         .cert-badge-img {
@@ -606,11 +636,13 @@
         }
 
         .cert-badge-img img {
-            height: 70px;
-            width: auto;
+            height: 100px;
+            width: 100px;
+            object-fit: contain;
             display: block;
             margin: 0 auto;
         }
+
 
         .cert-badge-img .cert-name {
             font-size: 0.75rem;
@@ -916,6 +948,71 @@
             width: 50px;
             height: 50px;
             color: var(--white);
+        }
+
+        /* Quote Modal */
+        .quote-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .quote-modal.active {
+            display: flex;
+        }
+
+        .quote-modal-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .quote-modal-close:hover {
+            color: var(--dark-blue);
+        }
+
+        .quote-modal-title {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
         }
 
         /* Lightbox */
@@ -1570,6 +1667,9 @@
                 <li><a href="#contacto" data-i18n="nav.contact">Contact</a></li>
                 <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
                 <li>
+                    <a href="https://invoice.zohosecure.com/portal/aguadulcepoolservicesllc/signin" target="_blank" class="btn-login" data-i18n="nav.login">My Account</a>
+                </li>
+                <li>
                     <div class="lang-switcher" onclick="toggleLanguage()" title="Change Language">
                         <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
                         <span id="langText">ES</span>
@@ -1595,7 +1695,7 @@
         <div class="hero-content">
             <h1 data-i18n="hero.title">Pool Maintenance & Repair Experts in Southwest Broward</h1>
             <p data-i18n="hero.subtitle">Experts in pool cleaning, maintenance, and repair. Enjoy crystal clear water all year round with Aguadulce Pool Services.</p>
-            <a href="https://wa.me/17542041229?text=Hello%20Aguadulce%20Pool%20Services,%20I%20would%20like%20to%20request%20a%20quote." class="btn btn-primary" target="_blank" data-i18n="hero.cta" id="heroWhatsapp">Free Quote</a>
+            <a href="#" class="btn btn-primary" onclick="openQuoteModal(); return false;" data-i18n="hero.cta">Free Quote</a>
             <a href="tel:+17542041229" class="btn btn-secondary" data-i18n="hero.call">Call Now</a>
         </div>
     </section>
@@ -1723,17 +1823,29 @@
                 <!-- Certifications -->
                 <div class="certifications">
                     <div class="cert-header">
-                        <img src="img/phta-member-logo-.png" alt="PHTA - Pool & Hot Tub Alliance Member" loading="lazy">
+                        <a href="https://www.phta.org/" target="_blank" rel="noopener noreferrer">
+                            <img src="img/phta-member-logo-.png" alt="PHTA - Pool & Hot Tub Alliance Member" loading="lazy">
+                        </a>
                         <p class="cert-title" data-i18n="about.certTitle">Certified by Pool & Hot Tub Alliance (PHTA)</p>
                     </div>
                     <div class="cert-badges">
                         <div class="cert-badge-img">
-                            <img src="img/cpo-logo.png" alt="CPO - Certified Pool Operator" loading="lazy">
+                            <a href="https://www.phta.org/education-certification/certification/" target="_blank" rel="noopener noreferrer">
+                                <img src="img/cpo-logo.png" alt="CPO - Certified Pool Operator" loading="lazy">
+                            </a>
                             <p class="cert-name" data-i18n="about.cpoCert">Certified Pool Operator</p>
                         </div>
                         <div class="cert-badge-img">
-                            <img src="img/cpi-logo.jpg" alt="CPI - Certified Pool & Spa Inspector" loading="lazy">
+                            <a href="https://www.phta.org/education-certification/certification/other-certifications/certified-pool-spa-inspector-cpi/" target="_blank" rel="noopener noreferrer">
+                                <img src="img/cpi-square.jpg" alt="CPI - Certified Pool & Spa Inspector" loading="lazy">
+                            </a>
                             <p class="cert-name" data-i18n="about.cpiCert">Certified Pool & Spa Inspector</p>
+                        </div>
+                        <div class="cert-badge-img">
+                            <a href="https://jacksmagic.com/for-homeowners/" target="_blank" rel="noopener noreferrer">
+                                <img src="img/stain.png" alt="Jack's Magic - Certified Stain Specialist" loading="lazy">
+                            </a>
+                            <p class="cert-name" data-i18n="about.stainCert">Certified Stain Specialist</p>
                         </div>
                     </div>
                 </div>
@@ -1986,6 +2098,46 @@
         <button class="lightbox-next" onclick="event.stopPropagation(); changeSlide(1)">&#10095;</button>
     </div>
 
+    <!-- Quote Modal -->
+    <div class="quote-modal" id="quoteModal">
+        <div class="quote-modal-content">
+            <button class="quote-modal-close" onclick="closeQuoteModal()">&times;</button>
+            <h3 class="quote-modal-title" data-i18n="quote.title">Request a Free Quote</h3>
+            <form class="contact-form" id="quoteForm" action="https://formspree.io/f/mykpgvor" method="POST">
+                <input type="hidden" name="form_type" value="Quote Request">
+                <div class="form-group">
+                    <label for="quoteName" data-i18n="contact.form.name">Full Name</label>
+                    <input type="text" id="quoteName" name="name" required data-i18n-placeholder="contact.form.namePlaceholder" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="quotePhone" data-i18n="contact.form.phone">Phone</label>
+                    <input type="tel" id="quotePhone" name="phone" required data-i18n-placeholder="contact.form.phonePlaceholder" placeholder="Your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="quoteEmail" data-i18n="contact.form.email">Email</label>
+                    <input type="email" id="quoteEmail" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="quoteService" data-i18n="contact.form.service">Service of Interest</label>
+                    <select id="quoteService" name="service">
+                        <option value="" data-i18n="contact.form.serviceSelect">Select a service</option>
+                        <option value="maintenance" data-i18n="contact.form.serviceOpt1">Weekly Maintenance</option>
+                        <option value="cleaning" data-i18n="contact.form.serviceOpt2">Deep Cleaning</option>
+                        <option value="repair" data-i18n="contact.form.serviceOpt3">Repairs</option>
+                        <option value="renovations" data-i18n="contact.form.serviceOpt4">Renovations</option>
+                        <option value="commercial" data-i18n="contact.form.serviceOpt6">Commercial Pools</option>
+                        <option value="other" data-i18n="contact.form.serviceOpt5">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quoteMessage" data-i18n="contact.form.message">Message</label>
+                    <textarea id="quoteMessage" name="message" data-i18n-placeholder="contact.form.messagePlaceholder" placeholder="Tell us about your pool and what you need..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="contact.form.submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
     <!-- ===================== FAQ SECTION ===================== -->
     <section class="faq" id="faq">
         <div class="section-title">
@@ -2189,6 +2341,7 @@
                 'nav.testimonials': 'Testimonials',
                 'nav.contact': 'Contact',
                 'nav.faq': 'FAQ',
+                'nav.login': 'My Account',
                 'nav.gallery': 'Gallery',
 
                 // Gallery
@@ -2205,6 +2358,7 @@
                 'hero.subtitle': 'Experts in pool cleaning, maintenance, and repair. Enjoy crystal clear water all year round with Aguadulce Pool Services.',
                 'hero.cta': 'Free Quote',
                 'hero.call': 'Call Now',
+                'quote.title': 'Request a Free Quote',
 
                 // Services
                 'services.title': 'Our Services',
@@ -2235,6 +2389,7 @@
                 'about.certTitle': 'Certified by Pool & Hot Tub Alliance (PHTA)',
                 'about.cpoCert': 'Certified Pool Operator',
                 'about.cpiCert': 'Certified Pool & Spa Inspector',
+                'about.stainCert': 'Certified Stain Specialist',
 
                 // Testimonials
                 'testimonials.title': 'What Our Customers Say',
@@ -2277,7 +2432,7 @@
                 'footer.description': 'Your trusted partner for professional pool maintenance in Florida. Quality and service guaranteed.',
                 'footer.quickLinks': 'Quick Links',
                 'footer.services': 'Services',
-                'footer.copyright': '© 2024 Aguadulce Pool Services. All rights reserved.',
+                'footer.copyright': '© 2026 Aguadulce Pool Services. All rights reserved.',
 
                 // WhatsApp messages
                 'whatsapp.message': 'Hello Aguadulce Pool Services, I would like to request a quote.',
@@ -2318,6 +2473,7 @@
                 'nav.testimonials': 'Testimonios',
                 'nav.contact': 'Contacto',
                 'nav.faq': 'Preguntas',
+                'nav.login': 'Mi Cuenta',
                 'nav.gallery': 'Galería',
 
                 // Gallery
@@ -2334,6 +2490,7 @@
                 'hero.subtitle': 'Expertos en limpieza, mantenimiento y reparación de piscinas. Disfruta de agua cristalina todo el año con Aguadulce Pool Services.',
                 'hero.cta': 'Cotización Gratis',
                 'hero.call': 'Llamar Ahora',
+                'quote.title': 'Solicitar Cotización Gratis',
 
                 // Services
                 'services.title': 'Nuestros Servicios',
@@ -2364,6 +2521,7 @@
                 'about.certTitle': 'Certificados por Pool & Hot Tub Alliance (PHTA)',
                 'about.cpoCert': 'Operador de Piscinas Certificado',
                 'about.cpiCert': 'Inspector de Piscinas y Spas Certificado',
+                'about.stainCert': 'Especialista en Manchas Certificado',
 
                 // Testimonials
                 'testimonials.title': 'Lo que dicen nuestros clientes',
@@ -2406,7 +2564,7 @@
                 'footer.description': 'Tu socio confiable para el mantenimiento profesional de piscinas en Florida. Calidad y servicio garantizado.',
                 'footer.quickLinks': 'Enlaces Rápidos',
                 'footer.services': 'Servicios',
-                'footer.copyright': '© 2024 Aguadulce Pool Services. Todos los derechos reservados.',
+                'footer.copyright': '© 2026 Aguadulce Pool Services. Todos los derechos reservados.',
 
                 // WhatsApp messages
                 'whatsapp.message': 'Hola Aguadulce Pool Services, me gustaría solicitar una cotización.',
@@ -2621,9 +2779,57 @@
             document.getElementById('lightboxImg').src = galleryImages[currentSlide];
         }
 
+        // Quote Modal Functions
+        function openQuoteModal() {
+            document.getElementById('quoteModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('quoteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuoteModal();
+        });
+
+        // Quote form submission
+        document.getElementById('quoteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = currentLang === 'es' ? 'Enviando...' : 'Sending...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    alert(currentLang === 'es' ? '¡Mensaje enviado! Nos pondremos en contacto pronto.' : 'Message sent! We will contact you soon.');
+                    form.reset();
+                    closeQuoteModal();
+                } else {
+                    throw new Error('Error');
+                }
+            } catch (error) {
+                alert(currentLang === 'es' ? 'Error al enviar. Intente de nuevo.' : 'Error sending. Please try again.');
+            }
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        });
+
         // Close lightbox with Escape key
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeQuoteModal();
+            }
             if (e.key === 'ArrowRight') changeSlide(1);
             if (e.key === 'ArrowLeft') changeSlide(-1);
         });
